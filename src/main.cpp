@@ -64,19 +64,19 @@ extern "C" void _start(int argc, char* argv[]){
     // Setup the servers
     VFSResourceServer vfs_resources(&vfs);
     uint64_t handle = register_fileserver();
-	FSDriverManagerEventHanlder fs_driver_manager_event_hanlder;
+	FSDriverManagerEventHanlder fs_driver_manager_event_handler;
 
     while(true) {
 
         // Try to handle any rpc call
     	bool did_main_server = rpc_server_process_next(handle, false);
-    	bool did_event_server = fs_driver_manager_event_hanlder.process_next();
+    	bool did_event_server = fs_driver_manager_event_handler.process_next();
 
     	// Handle resource calls
     	bool did_resource = vfs_resources.process_next();
 
     	// Try register for events (need driver manager to start)
-    	fs_driver_manager_event_hanlder.try_setup_self();
+    	fs_driver_manager_event_handler.try_setup_self();
 
         // Check if there is anything to do
     	bool did_work = did_main_server || did_event_server || did_resource;
