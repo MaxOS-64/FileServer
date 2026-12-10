@@ -974,6 +974,12 @@ void Ext2Directory::rename_entry(string const& old_name, string const& new_name,
 void Ext2Directory::read_from_disk() {
 
 	m_volume->ext2_lock.lock();
+
+    // Dont clear files allready in use
+    if (m_loaded)
+        return;
+    m_loaded = true;
+
 	m_entries.clear();
 	m_entry_names.clear();
 

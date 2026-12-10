@@ -433,6 +433,8 @@ namespace FileServer::format::ext2 {
 			common::Vector<directory_entry_t> m_entries;
 			common::Vector<string> m_entry_names;
 
+	        bool m_loaded = false;
+
 			void write_entries();
 			directory_entry_t create_entry(const string& name, uint32_t inode, bool is_directory = false);
 
